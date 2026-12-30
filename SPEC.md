@@ -143,8 +143,10 @@ hyphen; invalid names raise `ValueError` / `RangeError`.
 - Arrays with no observed elements use `items: {}`; otherwise convert items recursively.
 - Unions become `anyOf`, not `oneOf` (an integer also satisfies `number`).
   Explicit nulls use `type: "null"`, independent of property presence.
-- Primitive types stay unchanged. Map the format hints `iso-date` and
-  `iso-datetime` to `date` and `date-time`; retain other detected formats.
+- Primitive types stay unchanged. Preserve detected string formats as
+  `x-jsondrift-format` hints, not standard `format` constraints. Detection
+  checks shape, not conformance: a timestamp without an offset can look like
+  `iso-datetime` but fail a validator that enforces `date-time`.
 
 ---
 

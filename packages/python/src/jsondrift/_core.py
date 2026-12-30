@@ -224,8 +224,7 @@ def _openapi_schema(node: SchemaNode) -> dict[str, Any]:
     if kind == "union":
         return {"anyOf": [_openapi_schema(variant) for variant in node["variants"]]}
     if kind == "string" and "format" in node:
-        fmt = node["format"]
-        return {"type": "string", "format": {"iso-date": "date", "iso-datetime": "date-time"}.get(fmt, fmt)}
+        return {"type": "string", "x-jsondrift-format": node["format"]}
     return {"type": kind}
 
 

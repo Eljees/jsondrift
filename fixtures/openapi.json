@@ -35,7 +35,7 @@
         },
         "when": {
           "type": "string",
-          "format": "date"
+          "x-jsondrift-format": "iso-date"
         }
       },
       "required": [
@@ -81,5 +81,17 @@
         }
       }
     }
+  },
+  {
+    "name": "LocalTimestamp",
+    "options": {"check_formats":true},
+    "samples": ["2024-01-02T03:04:05"],
+    "expected": {"type":"string","x-jsondrift-format":"iso-datetime"}
+  },
+  {
+    "name": "DateShaped",
+    "options": {"check_formats":true},
+    "samples": ["2024-99-99"],
+    "expected": {"type":"string","x-jsondrift-format":"iso-date"}
   }
 ]

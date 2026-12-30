@@ -252,11 +252,10 @@ function openApiSchema(node: SchemaNode): Record<string, unknown> {
       return { type: "array", items: node.items === null ? {} : openApiSchema(node.items) };
     case "union":
       return { anyOf: node.variants.map(openApiSchema) };
-    case "string": {
-      const format = node.format === "iso-date" ? "date"
-        : node.format === "iso-datetime" ? "date-time" : node.format;
-      return format ? { type: "string", format } : { type: "string" };
-    }
+    case "string":
+      return node.format
+        ? { type: "string", "x-jsondrift-format": node.format }
+        : { type: "string" };
     default:
       return { type: node.type };
   }
